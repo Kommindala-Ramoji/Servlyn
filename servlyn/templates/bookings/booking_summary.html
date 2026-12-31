@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking Confirmed — SERVLYN{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 56px 22px 90px;">
+  <div class="card-surface" style="max-width: 680px; margin: 0 auto; text-align: center;">
+    <div style="width: 72px; height: 72px; border-radius: 50%; background: #dcfce7; color: #16a34a; display: grid; place-items: center; margin: 0 auto 18px;">
+      <i data-lucide="check-circle-2" style="width: 36px; height: 36px;"></i>
+    </div>
+
+    <span class="eyebrow">Booking Reference #SRV-{{ booking.id|default:'1042' }}</span>
+    <h1 style="margin: 6px 0 10px; font-size: 1.9rem;">Your Booking Is Confirmed!</h1>
+    <p style="margin: 0 0 28px; color: var(--text-muted);">
+      Thank you for choosing SERVLYN. Your scheduled specialist and variant details are below.
+    </p>
+
+    <div style="text-align: left; background: var(--bg-page); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: grid; gap: 12px; margin-bottom: 26px;">
+      <div style="display: flex; justify-content: space-between; gap: 12px;">
+        <span style="color: var(--text-light);">Category</span>
+        <strong>{{ booking.service.category_name }}</strong>
+      </div>
+      <div style="display: flex; justify-content: space-between; gap: 12px;">
+        <span style="color: var(--text-light);">Service</span>
+        <strong>{{ booking.service.name }}</strong>
+      </div>
+      {% if booking.variant %}
+        <div style="display: flex; justify-content: space-between; gap: 12px;">
+          <span style="color: var(--text-light);">Selected Variant</span>
+          <strong>{{ booking.variant.name }} ({{ booking.variant.duration }})</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 12px;">
+          <span style="color: var(--text-light);">Price</span>
+          <strong style="color: var(--royal-600);">&#8377;{{ booking.variant.price }}</strong>
+        </div>
+      {% endif %}
+      {% if booking.professional %}
+        <div style="display: flex; justify-content: space-between; gap: 12px;">
+          <span style="color: var(--text-light);">Professional</span>
+          <strong>{{ booking.professional.name }}</strong>
+        </div>
+      {% endif %}
+      <div style="display: flex; justify-content: space-between; gap: 12px;">
+        <span style="color: var(--text-light);">Preferred Date &amp; Slot</span>
+        <strong>{{ booking.booking_date }} &middot; {{ booking.slot }}</strong>
+      </div>
+      <div style="display: flex; justify-content: space-between; gap: 12px;">
+        <span style="color: var(--text-light);">Address</span>
+        <strong>{{ booking.address }}</strong>
+      </div>
+      <div style="display: flex; justify-content: space-between; gap: 12px;">
+        <span style="color: var(--text-light);">Status</span>
+        <span class="status-pill status-confirmed">{{ booking.status|default:'Confirmed' }}</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+      <a href="/bookings/" class="btn btn-gradient btn-lg">View My Bookings</a>
+      <a href="/#services" class="btn btn-outline btn-lg">Explore Categories</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

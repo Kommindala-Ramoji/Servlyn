@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ service.name|default:'Service Details' }} — SERVLYN{% endblock %}
+
+{% block content %}
+<section class="page-hero-strip">
+  <div class="container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span>/</span>
+      <a href="/category/{{ service.category_slug }}/">{{ service.category_name }}</a>
+      <span>/</span>
+      <span>{{ service.name }}</span>
+    </nav>
+
+    <span class="hero-pill" style="margin-bottom: 12px;">
+      <i data-lucide="{{ service.icon|default:'sparkles' }}" class="icon-xs"></i>
+      <span>{{ service.category_name }}</span>
+    </span>
+    <h1 style="margin: 0 0 10px; font-size: clamp(1.9rem, 3.2vw, 2.7rem);">{{ service.name }}</h1>
+    <p style="margin: 0; color: rgba(226,232,240,0.85); max-width: 700px;">{{ service.description }}</p>
+  </div>
+</section>
+
+<div class="container" style="padding-bottom: 84px;">
+  <div class="detail-layout">
+    <div>
+      {% if service.is_healthcare %}
+        <div class="healthcare-notice">
+          <i data-lucide="stethoscope" class="icon-md" style="flex-shrink: 0;"></i>
+          <div>
+            <strong>Licensed Healthcare Standard:</strong>
+            Provided strictly by qualified, licensed medical/healthcare professionals and registered clinical providers.
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="detail-banner-visual">
+        <img
+          src="{{ service.image_url }}"
+          alt="{{ service.name }}"
+          onerror="this.onerror=null;this.src='{% static service.image_path %}';"
+        />
+      </div>
+
+      <div class="card-surface" style="margin-bottom: 24px;">
+        <h2 style="margin: 0 0 6px; font-size: 1.35rem;">Select Service Variant / Package</h2>
+        <p style="margin: 0 0 18px; color: var(--text-muted); font-size: 0.92rem;">
+          Choose the exact option below to view its price, duration, and proceed to booking.
+        </p>
+
+        <div class="variant-grid">
+          {% for variant in service.variants %}
+            <label class="variant-radio">
+              <input
+                type="radio"
+                name="variant"
+                value="{{ variant.slug }}"
+                data-name="{{ variant.name }}"
+                data-price="{{ variant.price }}"
+                data-duration="{{ variant.duration }}"
+                {% if selected_variant and variant.slug == selected_variant.slug %}checked{% elif not selected_variant and forloop.first %}checked{% endif %}
+              />
+              <span class="variant-card">
+                <span class="variant-top">
+                  <strong style="font-size: 1rem; color: var(--navy-900);">{{ variant.name }}</strong>
+                  <span class="variant-price">&#8377;{{ variant.price }}</span>
+                </span>
+                <span style="font-size: 0.84rem; color: var(--text-muted);">{{ variant.description }}</span>
+                <span class="variant-duration">
+                  <i data-lucide="clock" class="icon-xs"></i>
+                  <span>Est. {{ variant.duration }}</span>
+                </span>
+              </span>
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="card-surface" style="margin-bottom: 24px;">
+        <h2 style="margin: 0 0 10px; font-size: 1.35rem;">Detailed Description</h2>
+        <p style="margin: 0; color: var(--text-muted);">{{ service.detailed_description }}</p>
+      </div>
+
+      <div class="card-surface" style="margin-bottom: 24px;">
+        <h2 style="margin: 0 0 6px; font-size: 1.35rem;">What Is Included</h2>
+        <ul class="checklist-grid">
+          {% for item in service.whats_included %}
+            <li><i data-lucide="check-circle-2" class="icon-sm"></i><span>{{ item }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="card-surface">
+        <h2 style="margin: 0 0 14px; font-size: 1.35rem;">Available Professionals</h2>
+        <div class="pro-select-grid">
+          {% for pro in professionals %}
+            <div class="pro-card-option" style="cursor: default;">
+              <span class="avatar-badge" style="background: {{ pro.color }}; flex-shrink: 0;">{{ pro.initials }}</span>
+              <div>
+                <strong style="display: block; font-size: 0.92rem;">{{ pro.name }}</strong>
+                <span style="display: block; font-size: 0.78rem; color: var(--text-muted);">{{ pro.specialty }}</span>
+                <span style="font-size: 0.76rem; color: #b45309; font-weight: 700;">★ {{ pro.rating }} &middot; {{ pro.experience }}</span>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <aside class="card-surface sticky-card">
+      <span class="eyebrow" style="margin-bottom: 10px;">Selected Option</span>
+      <h3 id="selectedVariantName" style="margin: 0 0 6px; font-size: 1.35rem;">
+        {{ selected_variant.name|default:service.variants.0.name }}
+      </h3>
+      <p style="margin: 0 0 18px; color: var(--text-muted); font-size: 0.9rem;">
+        {{ service.name }} &middot; {{ service.category_name }}
+      </p>
+
+      <div style="display: grid; gap: 10px; padding: 16px; border-radius: 14px; background: var(--bg-soft); margin-bottom: 22px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="color: var(--text-muted); font-size: 0.9rem;">Price</span>
+          <strong id="selectedVariantPrice" style="font-size: 1.45rem; color: var(--royal-600);">
+            &#8377;{{ selected_variant.price|default:service.starting_price }}
+          </strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="color: var(--text-muted); font-size: 0.9rem;">Estimated Duration</span>
+          <strong id="selectedVariantDuration">{{ selected_variant.duration|default:service.variants.0.duration }}</strong>
+        </div>
+      </div>
+
+      <a
+        id="detailBookBtn"
+        data-base-url="/bookings/book/{{ service.slug }}/"
+        href="/bookings/book/{{ service.slug }}/?variant={{ selected_variant.slug }}"
+        class="btn btn-gradient btn-lg btn-block"
+      >
+        <span>Book Now</span>
+        <i data-lucide="arrow-right" class="icon-sm"></i>
+      </a>
+
+      <a href="/category/{{ service.category_slug }}/" class="btn btn-outline btn-block" style="margin-top: 10px;">
+        Back to {{ service.category_name }}
+      </a>
+    </aside>
+  </div>
+</div>
+{% endblock %}

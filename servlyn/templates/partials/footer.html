@@ -1,0 +1,67 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <a href="/" class="brand-logo footer-logo">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+              <path d="M4 12.2L14 4L24 12.2V23C24 23.8284 23.3284 24.5 22.5 24.5H5.5C4.67157 24.5 4 23.8284 4 23V12.2Z" fill="#22D3EE"/>
+              <path d="M10.5 16.5L13 19L18 13.5" stroke="#0B1120" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-wordmark footer-wordmark">SERV<span>LYN</span></span>
+        </a>
+        <p class="footer-tagline">
+          Your Home, Our Responsibility. Verified specialists for cleaning, plumbing, electrical, appliances, painting, pest control, and personal care at your doorstep.
+        </p>
+        <div class="footer-socials">
+          <a href="/" aria-label="Instagram"><i data-lucide="instagram" class="icon-sm"></i></a>
+          <a href="/" aria-label="Twitter"><i data-lucide="twitter" class="icon-sm"></i></a>
+          <a href="/" aria-label="LinkedIn"><i data-lucide="linkedin" class="icon-sm"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Popular Categories</h4>
+        <ul>
+          <li><a href="/category/home-cleaning/">Home Cleaning</a></li>
+          <li><a href="/category/plumbing/">Plumbing</a></li>
+          <li><a href="/category/electrical/">Electrical</a></li>
+          <li><a href="/category/ac-and-appliance-repair/">AC &amp; Appliance Repair</a></li>
+          <li><a href="/category/carpentry/">Carpentry</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>More Categories</h4>
+        <ul>
+          <li><a href="/category/painting-and-home-renovation/">Painting &amp; Renovation</a></li>
+          <li><a href="/category/pest-control/">Pest Control</a></li>
+          <li><a href="/category/womens-salon-and-beauty/">Women's Salon &amp; Beauty</a></li>
+          <li><a href="/category/healthcare-and-clinics/">Healthcare &amp; Clinics</a></li>
+          <li><a href="/category/car-and-bike-services/">Car &amp; Bike Services</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Bookings</h4>
+        <ul>
+          <li><a href="/bookings/book/">Book a Service</a></li>
+          <li><a href="/bookings/">My Bookings</a></li>
+          {% if user.is_authenticated %}
+            <li><a href="/accounts/profile/">My Profile</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 SERVLYN Home Services Platform. Crafted with care for modern homes.</p>
+      <div class="footer-legal">
+        <a href="/#services">Services</a>
+        <a href="/bookings/book/">Book Now</a>
+        <a href="/bookings/">My Bookings</a>
+      </div>
+    </div>
+  </div>
+</footer>

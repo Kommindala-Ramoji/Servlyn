@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ category.name|default:'Category' }} — SERVLYN{% endblock %}
+
+{% block content %}
+<section class="page-hero-strip">
+  <div class="container">
+    <nav class="breadcrumb-nav">
+      <a href="/">Home</a>
+      <span>/</span>
+      <a href="/#services">Categories</a>
+      <span>/</span>
+      <span>{{ category.name|default:'Category' }}</span>
+    </nav>
+    <h1 style="margin: 0 0 8px; font-size: 2.2rem;">{{ category.name|default:'Home Services' }}</h1>
+    <p style="margin: 0; color: rgba(226,232,240,0.86); max-width: 680px;">
+      {{ category.description|default:'Explore verified doorstep services tailored to your home.' }}
+    </p>
+  </div>
+</section>
+
+<section class="section-pad-sm">
+  <div class="container">
+    {% if category.is_healthcare %}
+      <div class="healthcare-notice">
+        <i data-lucide="shield-alert" class="icon-md" style="flex-shrink: 0;"></i>
+        <div>
+          <strong>Licensed Clinical Providers Only:</strong>
+          Healthcare and clinic services are offered exclusively through appropriately qualified, licensed healthcare professionals and registered providers wherever applicable.
+        </div>
+      </div>
+    {% endif %}
+
+    {% if all_categories %}
+      <div class="category-filter-bar" style="margin-bottom: 28px;">
+        {% for cat in all_categories %}
+          <a href="/category/{{ cat.slug }}/" class="cat-chip {% if cat.slug == category.slug %}active{% endif %}">
+            <i data-lucide="{{ cat.icon }}" class="icon-xs"></i>
+            <span>{{ cat.name }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="services-grid">
+      {% for service in services %}
+        {% include 'partials/service_card.html' with cat_slug=service.category_slug cat_label=service.category_name icon_name=service.icon img_path=service.image_path img_url=service.image_url starting_price=service.starting_price variant_count=service.variant_count is_featured=forloop.first title=service.name desc=service.description detail_url='/service/'|add:service.slug|add:'/' book_url='/bookings/book/'|add:service.slug|add:'/' %}
+      {% empty %}
+        <div class="card-surface" style="grid-column: 1 / -1; text-align: center;">
+          <h3>No services found in this category</h3>
+          <a href="/#services" class="btn btn-gradient">Explore Categories</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <defs>
+    <linearGradient id="bgPaint" x1="0" y1="0" x2="600" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="100%" stop-color="#E0E7FF"/>
+    </linearGradient>
+    <linearGradient id="rollerGrad" x1="160" y1="70" x2="390" y2="155" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bgPaint)"/>
+  <path d="M160 80H390V210H160Z" fill="#2563EB" opacity="0.12" rx="16"/>
+  <rect x="165" y="76" width="215" height="72" rx="22" fill="url(#rollerGrad)"/>
+  <path d="M380 112H424C438 112 448 122 448 136V165C448 179 438 189 424 189H300V226" stroke="#1E293B" stroke-width="14" stroke-linecap="round"/>
+  <rect x="278" y="222" width="44" height="82" rx="14" fill="#0F172A"/>
+  <circle cx="145" cy="260" r="24" fill="#22D3EE" opacity="0.7"/>
+  <circle cx="470" cy="95" r="16" fill="#A855F7" opacity="0.5"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <defs>
+    <linearGradient id="bgAc" x1="0" y1="0" x2="600" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECFEFF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bgAc)"/>
+  <ellipse cx="300" cy="295" rx="180" ry="18" fill="#0F172A" opacity="0.1"/>
+  <rect x="115" y="88" width="370" height="128" rx="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+  <rect x="145" y="166" width="310" height="24" rx="12" fill="#0F172A"/>
+  <rect x="160" y="175" width="280" height="6" rx="3" fill="#22D3EE"/>
+  <circle cx="432" cy="126" r="10" fill="#10B981"/>
+  <rect x="145" y="120" width="90" height="12" rx="6" fill="#E2E8F0"/>
+  <!-- Cool air waves -->
+  <path d="M185 230C185 256 168 268 168 292" stroke="#06B6D4" stroke-width="9" stroke-linecap="round"/>
+  <path d="M300 230C300 256 283 268 283 292" stroke="#2563EB" stroke-width="9" stroke-linecap="round"/>
+  <path d="M415 230C415 256 398 268 398 292" stroke="#7C3AED" stroke-width="9" stroke-linecap="round"/>
+</svg>

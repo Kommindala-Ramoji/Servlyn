@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <defs>
+    <linearGradient id="bgPlumb" x1="0" y1="0" x2="600" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#CFFAFE"/>
+    </linearGradient>
+    <linearGradient id="pipeGrad" x1="120" y1="120" x2="460" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bgPlumb)"/>
+  <circle cx="480" cy="275" r="95" fill="#2563EB" opacity="0.1"/>
+  <path d="M125 215H330C358 215 380 193 380 165V96" stroke="url(#pipeGrad)" stroke-width="44" stroke-linecap="round"/>
+  <rect x="98" y="180" width="38" height="70" rx="10" fill="#1E3A8A"/>
+  <rect x="345" y="74" width="70" height="34" rx="10" fill="#1E3A8A"/>
+  <!-- Valve wheel -->
+  <rect x="232" y="138" width="24" height="58" rx="6" fill="#0F172A"/>
+  <rect x="196" y="128" width="96" height="18" rx="9" fill="#7C3AED"/>
+  <!-- Water drop -->
+  <path d="M460 155C460 155 496 202 496 226C496 246 480 262 460 262C440 262 424 246 424 226C424 202 460 155 460 155Z" fill="#06B6D4"/>
+  <ellipse cx="448" cy="222" rx="7" ry="13" fill="#FFFFFF" opacity="0.55"/>
+</svg>

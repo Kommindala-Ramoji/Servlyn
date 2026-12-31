@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Bookings — SERVLYN{% endblock %}
+
+{% block content %}
+<section class="page-hero-strip">
+  <div class="container">
+    <nav class="breadcrumb-nav">
+      <a href="/">Home</a>
+      <span>/</span>
+      <span>My Bookings</span>
+    </nav>
+    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+      <div>
+        <h1 style="margin: 0 0 6px; font-size: 2.1rem;">My Bookings</h1>
+        <p style="margin: 0; color: rgba(226,232,240,0.85);">Track scheduled visits, inspect booking details, and review completed services.</p>
+      </div>
+      <a href="/bookings/book/" class="btn btn-cyan">Book New Service</a>
+    </div>
+  </div>
+</section>
+
+<div class="container" style="padding: 32px 22px 84px;">
+  <div class="category-filter-bar" style="margin-bottom: 24px;">
+    <button type="button" class="cat-chip active" data-booking-filter="all">All Bookings</button>
+    <button type="button" class="cat-chip" data-booking-filter="confirmed">Confirmed</button>
+    <button type="button" class="cat-chip" data-booking-filter="pending">Pending</button>
+    <button type="button" class="cat-chip" data-booking-filter="completed">Completed</button>
+    <button type="button" class="cat-chip" data-booking-filter="cancelled">Cancelled</button>
+  </div>
+
+  <div class="booking-list-grid">
+    {% if bookings %}
+      {% for booking in bookings %}
+        <article class="booking-item-card" data-booking-status="{{ booking.status|lower }}">
+          <div class="booking-item-thumb">
+            {% if booking.service.image_url %}
+              <img
+                src="{{ booking.service.image_url }}"
+                alt="{{ booking.service.name }}"
+                onerror="this.onerror=null;this.src='{% static booking.service.image_path|default:'images/services/cleaning.svg' %}';"
+              />
+            {% else %}
+              <img src="{% static booking.service.image_path|default:'images/services/cleaning.svg' %}" alt="{{ booking.service.name }}" />
+            {% endif %}
+          </div>
+          <div>
+            <span style="font-size: 0.8rem; font-weight: 700; color: var(--royal-600);">Ref #SRV-{{ booking.id }}</span>
+            <h3 style="margin: 3px 0 6px; font-size: 1.15rem;">{{ booking.service.name }}</h3>
+            <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;">
+              {{ booking.booking_date }} &middot; {{ booking.slot }} &middot; {{ booking.address }}
+            </p>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px;">
+            <span class="status-pill status-{{ booking.status|lower }}">{{ booking.status }}</span>
+            <a href="/bookings/{{ booking.id }}/" class="btn btn-outline btn-sm">View Details</a>
+          </div>
+        </article>
+      {% endfor %}
+    {% else %}
+      <div class="card-surface" style="text-align: center; padding: 52px 24px;">
+        <h3 style="margin: 0 0 8px;">No bookings yet</h3>
+        <p style="margin: 0 0 20px; color: var(--text-muted);">Explore our 8 service categories and schedule your first doorstep visit.</p>
+        <a href="/#services" class="btn btn-gradient">Explore Services</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

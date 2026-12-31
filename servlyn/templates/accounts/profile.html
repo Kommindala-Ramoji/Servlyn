@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile — SERVLYN{% endblock %}
+
+{% block content %}
+<section class="page-hero-strip">
+  <div class="container">
+    <nav class="breadcrumb-nav">
+      <a href="/">Home</a>
+      <span>/</span>
+      <span>My Profile</span>
+    </nav>
+    <h1 style="margin: 0; font-size: 2rem;">Account Settings</h1>
+  </div>
+</section>
+
+<div class="container" style="padding: 36px 22px 84px;">
+  <div class="detail-layout" style="grid-template-columns: 0.72fr 1.28fr; margin-top: 0;">
+    <aside class="card-surface" style="text-align: center;">
+      <div class="avatar-badge" style="width: 76px; height: 76px; font-size: 1.6rem; margin: 0 auto 14px;">
+        {% firstof user.first_name|slice:":1"|upper user.username|slice:":1"|upper "S" %}
+      </div>
+      <h2 style="margin: 0 0 4px; font-size: 1.25rem;">{{ user.get_full_name|default:user.username|default:'SERVLYN Member' }}</h2>
+      <p style="margin: 0 0 22px; color: var(--text-light); font-size: 0.9rem;">{{ user.email|default:'member@servlyn.com' }}</p>
+
+      <div style="display: grid; gap: 10px;">
+        <a href="/bookings/" class="btn btn-outline btn-block">My Bookings</a>
+        <form method="post" action="/accounts/logout/">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger-soft btn-block">Sign Out</button>
+        </form>
+      </div>
+    </aside>
+
+    <section class="card-surface">
+      <h2 style="margin: 0 0 6px; font-size: 1.45rem;">Personal Information</h2>
+      <p style="margin: 0 0 24px; color: var(--text-muted); font-size: 0.92rem;">Update your name, email, and contact number for faster doorstep bookings.</p>
+
+      <form method="post" action="/accounts/profile/">
+        {% csrf_token %}
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="profFirst">First Name</label>
+            <input type="text" id="profFirst" name="first_name" class="form-control" value="{{ user.first_name|default:'' }}" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="profLast">Last Name</label>
+            <input type="text" id="profLast" name="last_name" class="form-control" value="{{ user.last_name|default:'' }}" required />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="profEmail">Email Address</label>
+            <input type="email" id="profEmail" name="email" class="form-control" value="{{ user.email|default:'' }}" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="profPhone">Phone Number</label>
+            <input type="tel" id="profPhone" name="phone" class="form-control" value="{{ profile.phone|default:'' }}" placeholder="+91 98765 43210" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-gradient btn-lg">Save Changes</button>
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}

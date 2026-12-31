@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking #SRV-{{ booking.id|default:'1042' }} — SERVLYN{% endblock %}
+
+{% block content %}
+<section class="page-hero-strip">
+  <div class="container">
+    <nav class="breadcrumb-nav">
+      <a href="/">Home</a>
+      <span>/</span>
+      <a href="/bookings/">My Bookings</a>
+      <span>/</span>
+      <span>#SRV-{{ booking.id|default:'1042' }}</span>
+    </nav>
+    <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+      <h1 style="margin: 0; font-size: 2rem;">Booking #SRV-{{ booking.id|default:'1042' }}</h1>
+      <span class="status-pill status-{{ booking.status|lower|default:'confirmed' }}">{{ booking.status|default:'Confirmed' }}</span>
+    </div>
+  </div>
+</section>
+
+<div class="container" style="padding: 34px 22px 84px;">
+  <div class="detail-layout" style="margin-top: 0;">
+    <div class="card-surface">
+      <h2 style="margin: 0 0 18px; font-size: 1.35rem;">Appointment Details</h2>
+      <div style="display: grid; gap: 14px;">
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 12px;">
+          <span style="color: var(--text-light);">Service</span>
+          <strong>{{ booking.service.name|default:'Sofa Cleaning' }}</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 12px;">
+          <span style="color: var(--text-light);">Date</span>
+          <strong>{{ booking.booking_date|default:'Scheduled Date' }}</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 12px;">
+          <span style="color: var(--text-light);">Time Slot</span>
+          <strong>{{ booking.slot|default:'09:00 AM - 11:00 AM' }}</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 12px;">
+          <span style="color: var(--text-light);">Address</span>
+          <strong>{{ booking.address|default:'Doorstep Address' }}</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+          <span style="color: var(--text-light);">Instructions</span>
+          <strong>{{ booking.instructions|default:'None provided' }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <aside class="card-surface sticky-card">
+      <h3 style="margin: 0 0 14px; font-size: 1.2rem;">Actions</h3>
+      <div style="display: grid; gap: 10px;">
+        <a href="/bookings/{{ booking.id|default:'1042' }}/review/" class="btn btn-gradient btn-block">Write a Review</a>
+        <form method="post" action="/bookings/{{ booking.id|default:'1042' }}/cancel/">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger-soft btn-block">Cancel Booking</button>
+        </form>
+        <a href="/bookings/" class="btn btn-outline btn-block">Back to My Bookings</a>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

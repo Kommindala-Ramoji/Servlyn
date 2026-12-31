@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Book {{ service.name }} — SERVLYN{% endblock %}
+
+{% block content %}
+<section class="page-hero-strip">
+  <div class="container">
+    <nav class="breadcrumb-nav">
+      <a href="/">Home</a>
+      <span>/</span>
+      <a href="/category/{{ service.category_slug }}/">{{ service.category_name }}</a>
+      <span>/</span>
+      <a href="/service/{{ service.slug }}/">{{ service.name }}</a>
+      <span>/</span>
+      <span>Book</span>
+    </nav>
+    <h1 style="margin: 0 0 8px; font-size: 2.1rem;">Book {{ service.name }}</h1>
+    <p style="margin: 0; color: rgba(226,232,240,0.85);">Select your service variant, preferred professional, date, time slot, and address.</p>
+  </div>
+</section>
+
+<div class="container" style="padding: 34px 22px 84px;">
+  <div class="detail-layout" style="margin-top: 0;">
+    <div class="card-surface">
+      <form method="post" action="">
+        {% csrf_token %}
+
+        <div class="form-group">
+          <label class="form-label" for="bookingServiceSelect">Service</label>
+          <select id="bookingServiceSelect" name="service" class="form-control" onchange="if(this.value){window.location.href='/bookings/book/' + this.value + '/';}">
+            {% for s in all_services %}
+              <option value="{{ s.slug }}" {% if s.slug == service.slug %}selected{% endif %}>
+                {{ s.category_name }} — {{ s.name }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">1. Select Variant / Option</span>
+          <div class="variant-grid">
+            {% for variant in variants %}
+              <label class="variant-radio">
+                <input
+                  type="radio"
+                  name="variant"
+                  value="{{ variant.slug }}"
+                  data-name="{{ variant.name }}"
+                  data-price="{{ variant.price }}"
+                  data-duration="{{ variant.duration }}"
+                  {% if selected_variant and variant.slug == selected_variant.slug %}checked{% elif not selected_variant and forloop.first %}checked{% endif %}
+                  required
+                />
+                <span class="variant-card">
+                  <span class="variant-top">
+                    <strong>{{ variant.name }}</strong>
+                    <span class="variant-price">&#8377;{{ variant.price }}</span>
+                  </span>
+                  <span class="variant-duration">
+                    <i data-lucide="clock" class="icon-xs"></i>
+                    <span>{{ variant.duration }}</span>
+                  </span>
+                </span>
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">2. Select Professional</span>
+          <div class="pro-select-grid">
+            {% for pro in professionals %}
+              <label class="slot-radio">
+                <input type="radio" name="professional" value="{{ pro.id }}" {% if forloop.first %}checked{% endif %} required />
+                <span class="pro-card-option">
+                  <span class="avatar-badge" style="background: {{ pro.color }}; flex-shrink: 0;">{{ pro.initials }}</span>
+                  <div>
+                    <strong style="display: block; font-size: 0.88rem;">{{ pro.name }}</strong>
+                    <span style="font-size: 0.76rem; color: var(--text-light);">★ {{ pro.rating }} &middot; {{ pro.experience }}</span>
+                  </div>
+                </span>
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="bookingDate">3. Preferred Date</label>
+            <input type="date" id="bookingDate" name="booking_date" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bookingPhone">Contact Phone</label>
+            <input type="tel" id="bookingPhone" name="contact_phone" class="form-control" placeholder="+91 98765 43210" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">4. Select Time Slot</span>
+          <div class="slot-picker-grid">
+            <label class="slot-radio">
+              <input type="radio" name="slot" value="09:00 AM - 11:00 AM" checked required />
+              <span class="slot-box"><strong>Morning</strong><span>09:00 AM – 11:00 AM</span></span>
+            </label>
+            <label class="slot-radio">
+              <input type="radio" name="slot" value="11:30 AM - 01:30 PM" required />
+              <span class="slot-box"><strong>Midday</strong><span>11:30 AM – 01:30 PM</span></span>
+            </label>
+            <label class="slot-radio">
+              <input type="radio" name="slot" value="02:30 PM - 04:30 PM" required />
+              <span class="slot-box"><strong>Afternoon</strong><span>02:30 PM – 04:30 PM</span></span>
+            </label>
+            <label class="slot-radio">
+              <input type="radio" name="slot" value="05:00 PM - 07:00 PM" required />
+              <span class="slot-box"><strong>Evening</strong><span>05:00 PM – 07:00 PM</span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="bookingAddress">5. Service Address</label>
+          <textarea id="bookingAddress" name="address" class="form-control" placeholder="Apartment / House No., Street, Landmark" required></textarea>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="bookingCity">City</label>
+            <input type="text" id="bookingCity" name="city" class="form-control" placeholder="e.g. Bengaluru" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bookingPincode">Pincode</label>
+            <input type="text" id="bookingPincode" name="pincode" class="form-control" placeholder="e.g. 560038" maxlength="10" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="bookingInstructions">Additional Instructions (Optional)</label>
+          <textarea id="bookingInstructions" name="instructions" class="form-control" placeholder="Gate code, parking info, or specific notes..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-gradient btn-lg btn-block">
+          <span>Confirm Booking</span>
+          <i data-lucide="check-circle" class="icon-sm"></i>
+        </button>
+      </form>
+    </div>
+
+    <aside class="card-surface sticky-card">
+      <div style="display: flex; align-items: center; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px;">
+        <img
+          src="{{ service.image_url }}"
+          alt="{{ service.name }}"
+          style="width: 72px; height: 60px; border-radius: 12px; object-fit: cover;"
+          onerror="this.onerror=null;this.src='{% static service.image_path %}';"
+        />
+        <div>
+          <span style="font-size: 0.78rem; font-weight: 700; color: var(--royal-600);">{{ service.category_name }}</span>
+          <h3 style="margin: 2px 0 0; font-size: 1.12rem;">{{ service.name }}</h3>
+        </div>
+      </div>
+
+      <div style="display: grid; gap: 12px; font-size: 0.92rem;">
+        <div style="display: flex; justify-content: space-between;">
+          <span style="color: var(--text-light);">Selected Variant</span>
+          <strong id="selectedVariantName">{{ selected_variant.name }}</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+          <span style="color: var(--text-light);">Estimated Duration</span>
+          <strong id="selectedVariantDuration">{{ selected_variant.duration }}</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 1.1rem;">
+          <strong>Total</strong>
+          <strong id="selectedVariantPrice" style="color: var(--royal-600);">&#8377;{{ selected_variant.price }}</strong>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

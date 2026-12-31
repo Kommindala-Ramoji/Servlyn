@@ -1,0 +1,46 @@
+{% load static %}
+<article
+  class="service-card{% if is_featured %} is-featured{% endif %}"
+  data-category="{{ cat_slug }}"
+  data-name="{{ title }}"
+  data-desc="{{ desc }}"
+>
+  <div class="service-card-top">
+    <div class="service-card-head-text">
+      <span class="service-mini-cat">
+        <i data-lucide="{{ icon_name }}" class="icon-xs"></i>
+        <span>{{ cat_label }}</span>
+      </span>
+      <h3 class="service-card-title">{{ title }}</h3>
+      <p class="service-card-desc">{{ desc }}</p>
+    </div>
+    <a href="{{ detail_url }}" class="card-arrow-btn" aria-label="View details for {{ title }}">
+      <i data-lucide="arrow-up-right" class="icon-sm"></i>
+    </a>
+  </div>
+
+  <a href="{{ detail_url }}" class="service-photo-frame">
+    {% if img_url %}
+      <img
+        src="{{ img_url }}"
+        alt="{{ title }}"
+        loading="lazy"
+        onerror="this.onerror=null;this.src='{% static img_path %}';"
+      />
+    {% else %}
+      <img src="{% static img_path %}" alt="{{ title }}" loading="lazy" />
+    {% endif %}
+  </a>
+
+  {% if starting_price %}
+    <div class="card-meta-strip">
+      <span>Starts at &#8377;{{ starting_price }}</span>
+      <span>{{ variant_count|default:2 }} Option{{ variant_count|default:2|pluralize }}</span>
+    </div>
+  {% endif %}
+
+  <div class="service-card-actions">
+    <a href="{{ detail_url }}" class="btn btn-outline btn-sm card-btn-secondary">Select Variant</a>
+    <a href="{{ book_url }}" class="btn btn-gradient btn-sm card-btn-primary">Book Now</a>
+  </div>
+</article>

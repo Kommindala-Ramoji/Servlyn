@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <defs>
+    <linearGradient id="bgClean" x1="0" y1="0" x2="600" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="55%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#EDE9FE"/>
+    </linearGradient>
+    <linearGradient id="sofaGrad" x1="150" y1="140" x2="450" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bgClean)"/>
+  <circle cx="490" cy="70" r="90" fill="#22D3EE" opacity="0.18"/>
+  <circle cx="100" cy="300" r="85" fill="#7C3AED" opacity="0.12"/>
+  <ellipse cx="300" cy="282" rx="170" ry="20" fill="#0F172A" opacity="0.12"/>
+  <rect x="145" y="130" width="310" height="104" rx="26" fill="url(#sofaGrad)"/>
+  <rect x="122" y="182" width="356" height="74" rx="22" fill="#1E40AF"/>
+  <rect x="112" y="164" width="46" height="92" rx="16" fill="#1E3A8A"/>
+  <rect x="442" y="164" width="46" height="92" rx="16" fill="#1E3A8A"/>
+  <rect x="165" y="256" width="18" height="22" rx="5" fill="#0F172A"/>
+  <rect x="417" y="256" width="18" height="22" rx="5" fill="#0F172A"/>
+  <!-- Sparkles & clean bubbles -->
+  <circle cx="470" cy="110" r="18" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="430" cy="82" r="10" fill="#22D3EE" opacity="0.65"/>
+  <path d="M135 88L142 104L158 111L142 118L135 134L128 118L112 111L128 104Z" fill="#06B6D4"/>
+  <path d="M486 150L490 160L500 164L490 168L486 178L482 168L472 164L482 160Z" fill="#7C3AED"/>
+</svg>

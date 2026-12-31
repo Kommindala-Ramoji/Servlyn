@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <defs>
+    <linearGradient id="bgAssist" x1="0" y1="0" x2="600" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#F5F3FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bgAssist)"/>
+  <path d="M160 190L300 84L440 190V292H160V190Z" fill="#2563EB"/>
+  <circle cx="300" cy="212" r="42" fill="#22D3EE"/>
+</svg>
